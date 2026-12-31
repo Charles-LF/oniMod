@@ -54,3 +54,9 @@ bash scripts/release.sh IceBox --bump patch --push
 ```
 
 推送标签后 GitHub Actions 会构建该 mod 的 `dist/<ModName>-v<X.Y.Z>.zip` 并创建对应的 GitHub Release。完整流程见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#7-版本与发布)。
+
+## 许可证
+
+- 本仓库代码采用 **MIT License**，见 [LICENSE.txt](LICENSE.txt)。
+- 缺氧 mod 基于 Klei Entertainment 的游戏程序集构建，依据 [Klei General Mod and UGC Guidelines](https://support.klei.com/hc/en-us/articles/27787028069012-General-Mod-and-UGC-Guidelines) 分发：**禁止付费/付费墙/付费抢先体验，禁止混淆代码**；该非商用限制叠加在 MIT 之上，MIT 的出售许可不适用于属于 Klei 的游戏代码与素材。
+- 发布包内随附的第三方组件（`PLib.dll`）的许可声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)，打包时会一并放入 zip。

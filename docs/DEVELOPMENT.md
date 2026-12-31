@@ -280,3 +280,17 @@ release(IceBox): v4.1.1
 - [ ] 未把游戏自带程序集或 `*.pdb`/`*.deps.json` 打进 `dist/*.zip`
 - [ ] 本地安装并进游戏验证过关键路径（加载日志无异常、游戏内行为符合预期）
 - [ ] `README.md` 模组表/文档同步更新
+
+---
+
+## 9. 许可证与合规
+
+- 代码许可：根目录 `LICENSE.txt`（MIT，Copyright (c) 2026 Charles-LF）。
+- 缺氧 mod 基于 Klei 的游戏程序集运行，还须遵守 [Klei General Mod and UGC Guidelines](https://support.klei.com/hc/en-us/articles/27787028069012-General-Mod-and-UGC-Guidelines)：
+  - 禁止出售 mod、付费墙、付费抢先体验/赞助者专享内容（可以接受捐赠，但不得以捐赠解锁功能）；
+  - 禁止混淆代码；
+  - 复用他人素材/代码必须获得许可并署名；
+  - 不把不属于你的游戏代码/素材打包进 mod 或发布包。
+  - 该非商用限制叠加在 MIT 之上；MIT 的出售许可不适用于 Klei 的游戏代码与素材。
+- 随包分发的第三方组件（目前为 `PLib.dll`，MIT，© Peter Han）必须在发布包中附带版权与许可声明：由 `scripts/package-mod.sh` 自动把根目录 `THIRD-PARTY-NOTICES.md` 放入包含 `PLib.dll` 的 zip。新增其他第三方依赖时同步更新该文件。
+- `ci-refs/` 与 `ci-refs/MANIFEST.sha256` 只用于 CI 编译，不得进入发布包；公开仓库分发游戏程序集存在版权风险，若要彻底规避可改用私有仓库 / 自托管 runner / 仅本机构建。

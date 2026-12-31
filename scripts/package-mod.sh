@@ -45,6 +45,11 @@ mkdir -p "$stage_root/$MOD"
 cp -r "$out_dir/." "$stage_root/$MOD/"
 find "$stage_root/$MOD" -type f \( -name '*.pdb' -o -name '*.deps.json' -o -name '*.xml' -o -name '*.tmp' \) -delete
 
+# 随包分发第三方组件时附上许可声明（例如 PLib.dll，MIT）
+if [ -f "$stage_root/$MOD/PLib.dll" ] && [ -f "$ONI_ROOT/THIRD-PARTY-NOTICES.md" ]; then
+	cp "$ONI_ROOT/THIRD-PARTY-NOTICES.md" "$stage_root/$MOD/"
+fi
+
 # 完整性检查
 [ -f "$stage_root/$MOD/mod.yaml" ] || die "打包内容缺少 mod.yaml"
 [ -f "$stage_root/$MOD/mod_info.yaml" ] || die "打包内容缺少 mod_info.yaml"

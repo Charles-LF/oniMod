@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) [year] [fullname]
+Copyright (c) 2026 Charles-LF
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,27 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Non-commercial notice (Klei Mod & UGC Guidelines)
+
+This repository contains mods for Oxygen Not Included. The mods are built
+against game assemblies owned by Klei Entertainment Inc. and are distributed
+under Klei's General Mod and UGC Guidelines:
+https://support.klei.com/hc/en-us/articles/27787028069012-General-Mod-and-UGC-Guidelines
+
+In line with those guidelines, the mods and any builds or packages derived
+from this repository:
+
+- must not be sold, paywalled, or exchanged for money in any form (including
+  paid early access or "supporter" content); donations are welcome but must
+  not unlock any features;
+- must not be obfuscated;
+- must not contain copyrighted content or assets that the author does not own
+  or have permission to use.
+
+This non-commercial restriction applies in addition to the MIT license above.
+The permission to sell copies granted by the MIT license does not extend to
+Oxygen Not Included game code or assets, which are owned by Klei Entertainment
+and cannot be licensed by the authors of these mods.
