@@ -64,7 +64,20 @@ jobs:
           - 要求游戏 build **${min_build}** 及以上（见 \`mod_info.yaml\`）。
           - 本版本由标签 \`${TAG}\` 自动构建，构建所用游戏程序集引用见仓库 \`ci-refs/\`。
           EOF
-          gh release create "$TAG" "dist/${MOD}-v${VER}.zip" \
-            --title "${MOD} v${VER}" \
-            --notes-file release-notes.md \
-            --verify-tag
+          # 多个标签同时推送时 GitHub API 偶发 500，这里重试几次
+          for attempt in 1 2 3 4 5; do
+            if gh release create "$TAG" "dist/${MOD}-v${VER}.zip" \
+              --title "${MOD} v${VER}" \
+              --notes-file release-notes.md \
+              --verify-tag; then
+              exit 0
+            fi
+            echo "::warning::gh release create 失败（第 ${attempt} 次），稍后重试"
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              # Release 已创建但上传附件失败：补传附件
+              gh release upload "$TAG" "dist/${MOD}-v${VER}.zip" --clobber && exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::创建 Release 失败"
+          exit 1
