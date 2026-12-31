@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>IceBox</RootNamespace>
+    <AssemblyName>IceBox</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PLib: 设置界面 (POptions) 与工具函数；PLib.dll 会随 mod 一起输出 -->
+    <PackageReference Include="PLib" Version="4.26.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 自定义建筑动画（icebox_kanim）：mod 目录下 anim/assets/icebox/* -->
+    <Content Include="anim\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

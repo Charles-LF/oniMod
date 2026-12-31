@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      mods: ${{ steps.list.outputs.mods }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        shell: bash
+        run: |
+          mods="$(ls -d mods/*/ | xargs -n1 basename | jq -R -s -c 'split("\n") | map(select(length > 0))')"
+          echo "mods=$mods"
+          echo "mods=$mods" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: ${{ fromJSON(needs.list.outputs.mods) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate metadata
+        run: bash scripts/validate-mod.sh "${{ matrix.mod }}"
+      - name: Build
+        run: bash scripts/build-mod.sh "${{ matrix.mod }}" --ci
+      - name: Package
+        run: bash scripts/package-mod.sh "${{ matrix.mod }}" --no-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.mod }}-dev
+          path: dist/${{ matrix.mod }}-v*.zip
+          if-no-files-found: error

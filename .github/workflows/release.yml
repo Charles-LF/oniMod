@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parse tag
+        id: tag
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          mod="${tag%-v*}"
+          ver="${tag##*-v}"
+          echo "mod=$mod" >> "$GITHUB_OUTPUT"
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Release target: $mod v$ver"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Validate mod and version
+        shell: bash
+        run: |
+          mod="${{ steps.tag.outputs.mod }}"
+          ver="${{ steps.tag.outputs.ver }}"
+          bash scripts/validate-mod.sh "$mod"
+          file_ver="$(bash scripts/get-version.sh "$mod")"
+          if [ "$file_ver" != "$ver" ]; then
+            echo "::error::标签版本 ($ver) 与 mods/$mod/mod_info.yaml 的 version ($file_ver) 不一致"
+            exit 1
+          fi
+
+      - name: Build
+        run: bash scripts/build-mod.sh "${{ steps.tag.outputs.mod }}" --ci
+
+      - name: Package
+        run: bash scripts/package-mod.sh "${{ steps.tag.outputs.mod }}" --no-build
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD: ${{ steps.tag.outputs.mod }}
+          VER: ${{ steps.tag.outputs.ver }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          min_build="$(sed -n 's/^minimumSupportedBuild:[[:space:]]*//p' "mods/$MOD/mod_info.yaml" | head -1 | tr -d '[:space:]')"
+          cat > release-notes.md <<EOF
+          ## ${MOD} v${VER}
+
+          - 安装：下载 \`${MOD}-v${VER}.zip\`，解压到 \`<数据目录>/mods/Local/\`（压缩包内已带 \`${MOD}/\` 目录），重启游戏后在 **模组** 菜单启用。
+          - 要求游戏 build **${min_build}** 及以上（见 \`mod_info.yaml\`）。
+          - 本版本由标签 \`${TAG}\` 自动构建，构建所用游戏程序集引用见仓库 \`ci-refs/\`。
+          EOF
+          gh release create "$TAG" "dist/${MOD}-v${VER}.zip" \
+            --title "${MOD} v${VER}" \
+            --notes-file release-notes.md \
+            --verify-tag

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>JetSuitNoExhaust</RootNamespace>
+    <AssemblyName>JetSuitNoExhaust</AssemblyName>
+  </PropertyGroup>
+
+</Project>

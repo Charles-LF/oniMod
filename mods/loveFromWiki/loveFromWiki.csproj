@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LoveFromWiki</RootNamespace>
+    <AssemblyName>loveFromWiki</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PLib: 用 PButton 构建标签页里的按钮；PLib.dll 会随 mod 一起输出 -->
+    <PackageReference Include="PLib" Version="4.26.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Project>
+  <!-- 每个 mod 工程目录下的 mod.yaml / mod_info.yaml 随编译复制到输出，安装时一起带走。
+       必须放在 Directory.Build.targets：Directory.Build.props 求值时默认 None 项还没有生成。 -->
+  <ItemGroup>
+    <None Update="mod.yaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="mod_info.yaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
