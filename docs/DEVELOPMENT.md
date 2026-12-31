@@ -245,6 +245,8 @@ bash scripts/release.sh JetSuitNoExhaust --bump patch --dry-run
 6. `--push` 时推送当前分支和标签 → `.github/workflows/release.yml` 触发：
    校验版本 → 用 `ci-refs/` 构建 → 打包 → `gh release create` 上传 zip 创建 Release。
 
+> 多个 mod 一起发版时，**建议逐个运行 `release.sh ... --push`**，不要一次性同时推送多个标签。GitHub 同时创建多个 Release 偶发 HTTP 5xx；workflow 对 5xx/429/网络错误做了退避重试（15s → 30s → 60s → 120s，最多 5 次），非临时错误（如 422）不会重试。
+
 ### 关于 ci-refs
 
 GitHub Actions 的机器上没有安装缺氧，无法访问游戏 `Managed\*`；因此仓库保存了编译所需程序集的一个快照 `ci-refs/`（仅 CI 使用，不进入 mod 包，不进本地构建）。

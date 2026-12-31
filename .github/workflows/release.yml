@@ -64,20 +64,36 @@ jobs:
           - 要求游戏 build **${min_build}** 及以上（见 \`mod_info.yaml\`）。
           - 本版本由标签 \`${TAG}\` 自动构建，构建所用游戏程序集引用见仓库 \`ci-refs/\`。
           EOF
-          # 多个标签同时推送时 GitHub API 偶发 500，这里重试几次
+          # 多个标签同时推送时 GitHub API 偶发 5xx/429：等一段时间再重试（退避 15s/30s/60s/120s）
+          delays=(15 30 60 120)
           for attempt in 1 2 3 4 5; do
-            if gh release create "$TAG" "dist/${MOD}-v${VER}.zip" \
+            if out="$(gh release create "$TAG" "dist/${MOD}-v${VER}.zip" \
               --title "${MOD} v${VER}" \
               --notes-file release-notes.md \
-              --verify-tag; then
+              --verify-tag 2>&1)"; then
+              echo "$out"
               exit 0
             fi
-            echo "::warning::gh release create 失败（第 ${attempt} 次），稍后重试"
+            echo "$out"
             if gh release view "$TAG" >/dev/null 2>&1; then
-              # Release 已创建但上传附件失败：补传附件
-              gh release upload "$TAG" "dist/${MOD}-v${VER}.zip" --clobber && exit 0
+              # Release 已创建但上传附件失败：补传附件后结束
+              if gh release upload "$TAG" "dist/${MOD}-v${VER}.zip" --clobber; then
+                exit 0
+              fi
             fi
-            sleep 5
+            case "$out" in
+              *"HTTP 5"[0-9][0-9]*|*"HTTP 429"*|*"rate limit"*|*"timeout"*|*"timed out"*|*"EOF"*|*"connection reset"*)
+                ;;
+              *)
+                echo "::error::创建 Release 失败（非临时错误，不重试）"
+                exit 1
+                ;;
+            esac
+            if [ "$attempt" -lt 5 ]; then
+              delay="${delays[$((attempt - 1))]}"
+              echo "::warning::创建 Release 失败（第 ${attempt} 次，临时错误），等待 ${delay}s 后重试"
+              sleep "$delay"
+            fi
           done
-          echo "::error::创建 Release 失败"
+          echo "::error::创建 Release 失败（已重试 5 次）"
           exit 1
