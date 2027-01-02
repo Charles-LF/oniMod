@@ -361,7 +361,16 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-# 本地工作区工具与打包产物
+# 本地工作区工具与打包产物（不入库；由 scripts/bootstrap.sh 安装到 .tools）
 dist/
 .tools/
+.cache/
 .zcode/
+.codex/
+.cursor/skills/
+.github/skills/
+
+# 技能示例运行生成物（sprites/、out/ 由 draw.mjs / kanim-pack 生成）
+skills/oni-art/examples/*/sprites/
+skills/oni-art/examples/*/out/
+skills/oni-art/examples/*/kanim/

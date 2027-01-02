@@ -18,9 +18,13 @@
     <!-- 类库默认不复制 NuGet 运行时依赖（如 PLib.dll），mod 需要把它一起输出 -->
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
+    <!-- 可用环境变量 ONI_GAME_DIR / ONI_LOCAL_MODS_DIR / ONI_DATA_DIR 覆盖，默认 Steam/文档常见路径 -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(ONI_GAME_DIR)' != ''">$(ONI_GAME_DIR)</GameDir>
     <GameDir Condition="'$(GameDir)' == ''">D:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded</GameDir>
     <!-- 本地开发默认用游戏安装目录里的程序集；CI 用仓库内的 ci-refs 快照（-p:ManagedDir=...） -->
     <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\OxygenNotIncluded_Data\Managed</ManagedDir>
+    <LocalModsDir Condition="'$(LocalModsDir)' == '' and '$(ONI_LOCAL_MODS_DIR)' != ''">$(ONI_LOCAL_MODS_DIR)</LocalModsDir>
+    <LocalModsDir Condition="'$(LocalModsDir)' == '' and '$(ONI_DATA_DIR)' != ''">$(ONI_DATA_DIR)\mods\Local</LocalModsDir>
     <LocalModsDir Condition="'$(LocalModsDir)' == ''">D:\Documents\Klei\OxygenNotIncluded\mods\Local</LocalModsDir>
   </PropertyGroup>
 

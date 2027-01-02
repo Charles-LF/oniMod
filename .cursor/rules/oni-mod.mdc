@@ -1,0 +1,7 @@
+---
+description: 缺氧 mod 仓库规则与技能入口（先读 AGENTS.md 与 skills/）
+alwaysApply: true
+---
+
+本仓库是缺氧（Oxygen Not Included）mod 仓库。开始任务前先读仓库根 `AGENTS.md`，按其中的规则和工作流执行。
+领域技能正文在 `skills/oni-modding/SKILL.md`（mod 开发/源码查询）与 `skills/oni-art/SKILL.md`（贴图/动画）；新环境先运行 `bash scripts/bootstrap.sh && bash scripts/doctor.sh`。

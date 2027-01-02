@@ -4,6 +4,14 @@
 if [ -z "${ONI_ROOT:-}" ]; then
 	ONI_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fi
+export ONI_ROOT
+
+# 统一的路径/工具解析（ONI_GAME_DIR / ONI_DATA_DIR / ONI_LOCAL_MODS_DIR / ONI_TOOLS_DIR ...）
+if [ -f "$ONI_ROOT/skills/oni-modding/scripts/_env.sh" ]; then
+	# shellcheck source=/dev/null
+	source "$ONI_ROOT/skills/oni-modding/scripts/_env.sh"
+fi
+
 MODS_DIR="$ONI_ROOT/mods"
 DIST_DIR="$ONI_ROOT/dist"
 CI_REFS_DIR="$ONI_ROOT/ci-refs"
@@ -12,22 +20,15 @@ export ONI_ROOT MODS_DIR DIST_DIR CI_REFS_DIR
 info() { echo "==> $*" >&2; }
 die() { echo "错误: $*" >&2; exit 1; }
 
-# 找到 dotnet：PATH -> 用户目录便携安装（本机在 C:\Users\<user>\.dotnet）
+# 找到 dotnet：PATH -> DOTNET_ROOT -> 用户目录便携安装
 ensure_dotnet() {
 	if command -v dotnet >/dev/null 2>&1; then
 		return 0
 	fi
-	local d candidates=("$HOME/.dotnet")
-	if [ -n "${USERNAME:-}" ]; then
-		candidates+=("/c/Users/$USERNAME/.dotnet")
+	if declare -F oni_ensure_dotnet >/dev/null 2>&1 && oni_ensure_dotnet; then
+		return 0
 	fi
-	for d in "${candidates[@]}"; do
-		if [ -x "$d/dotnet" ] || [ -f "$d/dotnet.exe" ]; then
-			export PATH="$PATH:$d"
-			return 0
-		fi
-	done
-	die "找不到 dotnet，请先安装 .NET SDK（https://dotnet.microsoft.com/download）"
+	die "找不到 dotnet，请先安装 .NET SDK（https://dotnet.microsoft.com/download），或把 dotnet 所在目录加入 PATH / 设置 DOTNET_ROOT"
 }
 
 mod_dir() { echo "$MODS_DIR/$1"; }

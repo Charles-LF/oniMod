@@ -1,0 +1,37 @@
+{
+  "name": "demo_machine",
+  "outDir": "out/kanim",
+  "grid": [2, 2],
+  "symbols": {
+    "body": ["out/body_0.png"],
+    "place": ["out/place_0.png"],
+    "ui": ["out/ui_0.png"]
+  },
+  "animations": {
+    "off": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [{ "symbol": "body", "x": 0, "y": 100, "z": 1 }]
+    },
+    "on": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [{ "symbol": "body", "x": 0, "y": 100, "z": 1 }]
+    },
+    "working": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [{ "symbol": "body", "x": 0, "y": 100, "z": 1 }]
+    },
+    "place": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [{ "symbol": "place", "x": 0, "y": 100, "z": 1 }]
+    },
+    "ui": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [{ "symbol": "ui", "x": 0, "y": 0, "z": 1 }]
+    }
+  }
+}

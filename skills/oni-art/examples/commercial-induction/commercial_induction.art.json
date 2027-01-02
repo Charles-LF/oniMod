@@ -1,0 +1,433 @@
+{
+  "name": "commercial_induction",
+  "outDir": "out/kanim",
+  "grid": [
+    3,
+    2
+  ],
+  "symbols": {
+    "body": [
+      "sprites/body_0.png"
+    ],
+    "glow": [
+      "sprites/glow_0.png",
+      "sprites/glow_1.png",
+      "sprites/glow_2.png",
+      "sprites/glow_3.png"
+    ],
+    "energy": [
+      "sprites/energy_0.png",
+      "sprites/energy_1.png",
+      "sprites/energy_2.png",
+      "sprites/energy_3.png"
+    ],
+    "indicators": [
+      "sprites/indicators_0.png",
+      "sprites/indicators_1.png",
+      "sprites/indicators_2.png",
+      "sprites/indicators_3.png",
+      "sprites/indicators_4.png"
+    ],
+    "place": [
+      "sprites/place_0.png"
+    ],
+    "ui": [
+      "sprites/ui_0.png"
+    ]
+  },
+  "animations": {
+    "off": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "on": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "glow",
+          "x": 0,
+          "y": 100,
+          "z": 2,
+          "seq": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.22
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "working": {
+      "frames": 12,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "glow",
+          "x": 0,
+          "y": 100,
+          "z": 2,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "alpha": [
+            0.9,
+            1,
+            1,
+            0.9,
+            0.95,
+            1,
+            0.85,
+            0.95,
+            1,
+            1,
+            0.9,
+            0.9
+          ]
+        },
+        {
+          "symbol": "energy",
+          "x": 0,
+          "y": 100,
+          "z": 3,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "alpha": [
+            0.35,
+            0.55,
+            0.7,
+            0.6,
+            0.4,
+            0.6,
+            0.65,
+            0.5,
+            0.35,
+            0.55,
+            0.7,
+            0.6
+          ]
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            2,
+            3,
+            4,
+            3,
+            2,
+            3,
+            4,
+            3,
+            2,
+            3,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    "place": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "place",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        }
+      ]
+    },
+    "ui": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "ui",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ]
+    },
+    "working_pre": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "glow",
+          "x": 0,
+          "y": 100,
+          "z": 2,
+          "seq": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "alpha": [
+            0.45,
+            0.7,
+            0.85,
+            1
+          ]
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    "working_loop": {
+      "frames": 12,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "glow",
+          "x": 0,
+          "y": 100,
+          "z": 2,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "alpha": [
+            0.9,
+            1,
+            1,
+            0.9,
+            0.95,
+            1,
+            0.85,
+            0.95,
+            1,
+            1,
+            0.9,
+            0.9
+          ]
+        },
+        {
+          "symbol": "energy",
+          "x": 0,
+          "y": 100,
+          "z": 3,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "alpha": [
+            0.35,
+            0.55,
+            0.7,
+            0.6,
+            0.4,
+            0.6,
+            0.65,
+            0.5,
+            0.35,
+            0.55,
+            0.7,
+            0.6
+          ]
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            2,
+            3,
+            4,
+            3,
+            2,
+            3,
+            4,
+            3,
+            2,
+            3,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    "working_pst": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "glow",
+          "x": 0,
+          "y": 100,
+          "z": 2,
+          "seq": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "alpha": [
+            0.7,
+            0.45,
+            0.2,
+            0
+          ]
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            3,
+            4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "working_pst_complete": {
+      "frames": 4,
+      "fps": 30,
+      "layers": [
+        {
+          "symbol": "body",
+          "x": 0,
+          "y": 100,
+          "z": 1
+        },
+        {
+          "symbol": "indicators",
+          "x": 0,
+          "y": 100,
+          "z": 4,
+          "seq": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

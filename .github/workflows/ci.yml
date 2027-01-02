@@ -7,6 +7,36 @@ on:
   workflow_dispatch:
 
 jobs:
+  skills-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check shell syntax
+        run: bash -n scripts/*.sh skills/oni-modding/scripts/*.sh skills/oni-art/scripts/*.sh
+      - name: Check JS syntax
+        run: |
+          for f in skills/oni-art/scripts/*.mjs skills/oni-art/examples/*/draw.mjs; do
+            node --check "$f"
+          done
+      - name: Check skill layout
+        run: |
+          test -f AGENTS.md
+          for s in oni-modding oni-art; do test -f "skills/$s/SKILL.md"; done
+          test -f skills/oni-modding/scripts/_env.sh
+          test -f skills/oni-art/scripts/_lib.mjs
+      - name: Check editor skill pointers stay in sync
+        run: |
+          for s in oni-modding oni-art; do
+            for d in .agents/skills .claude/skills; do
+              test -f "$d/$s/SKILL.md"
+              test "$(grep -m1 '^name:' "$d/$s/SKILL.md")" = "$(grep -m1 '^name:' "skills/$s/SKILL.md")"
+              test "$(grep -m1 '^description:' "$d/$s/SKILL.md")" = "$(grep -m1 '^description:' "skills/$s/SKILL.md")"
+            done
+          done
+
   list:
     runs-on: ubuntu-latest
     outputs:

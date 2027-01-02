@@ -3,6 +3,32 @@
 ###############################################################################
 * text=auto
 
+# 脚本/文档/配置统一 LF，避免 Windows 下 CRLF 导致 bash 脚本或技能示例出错
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.mdc text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.cs text eol=lf
+*.example text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.targets text eol=lf
+*.sln text eol=crlf
+
+# 二进制资源
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.bytes binary
+*.dll binary
+*.exe binary
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

@@ -1,0 +1,17 @@
+// 补丁示例（文件名以 .example 结尾，不会被编译；要用时复制/改名为 ExamplePatch.cs）
+// 写之前先用 oni-src.sh show LiquidConditionerConfig 核对当前版本源码中的方法名/字段名。
+using HarmonyLib;
+
+namespace __MOD_NAME__
+{
+	// 示例：把液冷机（Liquid Conditioner）的耗电从 1200W 改成 600W。
+	// 用 Postfix 改返回值最稳妥；Prefix 可以 return false 跳过原方法（慎用）。
+	[HarmonyPatch(typeof(LiquidConditionerConfig), nameof(LiquidConditionerConfig.CreateBuildingDef))]
+	public static class LiquidConditionerPatch
+	{
+		public static void Postfix(BuildingDef __result)
+		{
+			__result.EnergyConsumptionWhenActive = 600f;
+		}
+	}
+}

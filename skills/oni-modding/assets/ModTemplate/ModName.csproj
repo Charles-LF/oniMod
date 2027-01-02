@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+
+    <!-- 游戏安装目录：环境变量 ONI_GAME_DIR 或 dotnet build -p:GameDir=... 覆盖；默认 Steam 路径 -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(ONI_GAME_DIR)' != ''">$(ONI_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">D:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded</GameDir>
+    <ManagedDir>$(GameDir)\OxygenNotIncluded_Data\Managed</ManagedDir>
+
+    <!-- 本地 mod 目录：环境变量 ONI_LOCAL_MODS_DIR / ONI_DATA_DIR 或 -p:LocalModsDir=... 覆盖 -->
+    <LocalModsDir Condition="'$(LocalModsDir)' == '' and '$(ONI_LOCAL_MODS_DIR)' != ''">$(ONI_LOCAL_MODS_DIR)</LocalModsDir>
+    <LocalModsDir Condition="'$(LocalModsDir)' == '' and '$(ONI_DATA_DIR)' != ''">$(ONI_DATA_DIR)\mods\Local</LocalModsDir>
+    <LocalModsDir Condition="'$(LocalModsDir)' == ''">D:\Documents\Klei\OxygenNotIncluded\mods\Local</LocalModsDir>
+  </PropertyGroup>
+
+  <!--
+    引用游戏自带程序集。Private=false：不复制到输出目录（游戏里已有，打包进 mod 会导致冲突/加载失败）。
+    需要其他 Unity 模块时，按同样格式添加 $(ManagedDir)\UnityEngine.<Xxx>Module.dll。
+  -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ManagedDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="mod.yaml;mod_info.yaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- dotnet build -c Release -p:InstallMod=true 时自动安装到 $(LocalModsDir)\<项目名> -->
+  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)' == 'true'">
+    <MakeDir Directories="$(LocalModsDir)\$(MSBuildProjectName)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\mod.yaml;$(MSBuildProjectDirectory)\mod_info.yaml"
+          DestinationFolder="$(LocalModsDir)\$(MSBuildProjectName)" />
+    <Message Importance="high" Text="Installed mod to $(LocalModsDir)\$(MSBuildProjectName)" />
+  </Target>
+
+</Project>
